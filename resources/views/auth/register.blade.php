@@ -10,16 +10,14 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" />
 
   <style>
+    /* --- Layout --- */
     body {
       font-family: 'Open Sans', Arial, sans-serif;
       background-color: #f7f9fb;
       margin: 0;
-      padding: 0;
       display: flex;
-      justify-content: center;
-      align-items: flex-start;
+      flex-direction: column;
       min-height: 100vh;
-      padding-top: 40px;
     }
 
     .header-strip {
@@ -29,6 +27,14 @@
       position: fixed;
       top: 0;
       left: 0;
+    }
+
+    main {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 60px 20px 20px 20px; /* top padding accounts for header */
     }
 
     .container {
@@ -138,10 +144,11 @@
     }
 
     footer {
-      margin-top: 25px;
       font-size: 13px;
       color: #777;
       text-align: center;
+      padding: 15px 20px;
+      background-color: transparent;
     }
 
     .toast {
@@ -158,7 +165,7 @@
       font-size: 14px;
     }
 
-    /* Terms modal */
+    /* --- Terms Modal --- */
     #termsModal {
       display: none;
       position: fixed;
@@ -202,7 +209,7 @@
     #acceptBtn { background: #002147; color: white; }
     #declineBtn { background: #f44336; color: white; }
 
-    /* Decline popup */
+    /* --- Decline popup --- */
     #declinePopup {
       display: none;
       position: fixed;
@@ -241,62 +248,64 @@
 <body>
   <div class="header-strip"></div>
 
-  <div class="container">
-    <img src="/assets/img/images.png" alt="ORPP Logo" class="logo" />
-    <h2>E-RECRUITMENT PORTAL</h2>
-    <p class="subtitle">Office of the Registrar of Political Parties</p>
+  <main>
+    <div class="container">
+      <img src="/assets/img/images.png" alt="ORPP Logo" class="logo" />
+      <h2>E-RECRUITMENT PORTAL</h2>
+      <p class="subtitle">Office of the Registrar of Political Parties</p>
 
-    <div class="toast" id="toast"></div>
+      <div class="toast" id="toast"></div>
 
-    <form id="registrationForm" method="POST" onsubmit="return handleRegistration(event)">
-      @csrf
+      <form id="registrationForm" method="POST" onsubmit="return handleRegistration(event)">
+        @csrf
 
-      <label for="surname">Surname <span class="text-red">*</span></label>
-      <input type="text" id="surname" name="surname" placeholder="Surname" required />
+        <label for="surname">Surname <span class="text-red">*</span></label>
+        <input type="text" id="surname" name="surname" placeholder="Surname" required />
 
-      <label for="first_name">First Name <span class="text-red">*</span></label>
-      <input type="text" id="first_name" name="first_name" placeholder="First Name" required />
+        <label for="first_name">First Name <span class="text-red">*</span></label>
+        <input type="text" id="first_name" name="first_name" placeholder="First Name" required />
 
-      <label for="other_name">Other Names <span class="text-red">*</span></label>
-      <input type="text" id="other_name" name="other_name" placeholder="Other Names" required />
+        <label for="other_name">Other Names <span class="text-red">*</span></label>
+        <input type="text" id="other_name" name="other_name" placeholder="Other Names" required />
 
-      <label for="id_passport">ID / Passport Number <span class="text-red">*</span></label>
-      <input type="text" id="id_passport" name="id_passport" maxlength="10" placeholder="ID or Passport" required />
+        <label for="id_passport">ID / Passport Number <span class="text-red">*</span></label>
+        <input type="text" id="id_passport" name="id_passport" maxlength="10" placeholder="ID or Passport" required />
 
-      <label for="phone">Phone Number <span class="text-red">*</span></label>
-      <input type="tel" id="phone" name="phone" maxlength="10" placeholder="07XXXXXXXX" required />
+        <label for="phone">Phone Number <span class="text-red">*</span></label>
+        <input type="tel" id="phone" name="phone" maxlength="10" placeholder="07XXXXXXXX" required />
 
-      <label for="email">Email <span class="text-red">*</span></label>
-      <input type="email" id="email" name="email" placeholder="Enter Email" required />
+        <label for="email">Email <span class="text-red">*</span></label>
+        <input type="email" id="email" name="email" placeholder="Enter Email" required />
 
-      <label for="psw">Password <span class="text-red">*</span></label>
-      <div class="password-wrapper">
-        <input type="password" id="psw" name="psw" placeholder="Enter Password" required />
-        <button type="button" class="toggle-password">
-          <i class="fas fa-eye"></i>
-        </button>
+        <label for="psw">Password <span class="text-red">*</span></label>
+        <div class="password-wrapper">
+          <input type="password" id="psw" name="psw" placeholder="Enter Password" required />
+          <button type="button" class="toggle-password">
+            <i class="fas fa-eye"></i>
+          </button>
+        </div>
+
+        <label for="psw_confirmation">Confirm Password <span class="text-red">*</span></label>
+        <div class="password-wrapper">
+          <input type="password" id="psw_confirmation" name="psw_confirmation" placeholder="Confirm Password" required />
+          <button type="button" class="toggle-password" id="toggleConfirmPassword">
+            <i class="fas fa-eye"></i>
+          </button>
+        </div>
+
+        <div style="margin-top:15px; text-align:left; font-size:13px;">
+          <input type="checkbox" id="terms" name="terms" required />
+          <label for="terms">I accept the <a href="javascript:void(0);" onclick="document.getElementById('termsModal').style.display='flex'">Terms & Privacy</a></label>
+        </div>
+
+        <button type="submit">Register</button>
+      </form>
+
+      <div class="footer-links">
+        <p>Already have an account? <a href="/auth/login">Sign In</a></p>
       </div>
-
-      <label for="psw_confirmation">Confirm Password <span class="text-red">*</span></label>
-      <div class="password-wrapper">
-        <input type="password" id="psw_confirmation" name="psw_confirmation" placeholder="Confirm Password" required />
-        <button type="button" class="toggle-password" id="toggleConfirmPassword">
-          <i class="fas fa-eye"></i>
-        </button>
-      </div>
-
-      <div style="margin-top:15px; text-align:left; font-size:13px;">
-        <input type="checkbox" id="terms" name="terms" required />
-        <label for="terms">I accept the <a href="javascript:void(0);" onclick="document.getElementById('termsModal').style.display='flex'">Terms & Privacy</a></label>
-      </div>
-
-      <button type="submit">Register</button>
-    </form>
-
-    <div class="footer-links">
-      <p>Already have an account? <a href="/auth/login">Sign In</a></p>
     </div>
-  </div>
+  </main>
 
   <footer>
     © {{ date('Y') }} Office of the Registrar of Political Parties (ORPP) — All Rights Reserved.
@@ -359,12 +368,10 @@
 
     function handleRegistration(e) {
       e.preventDefault();
-
       const password = document.getElementById('psw').value;
       const confirm = document.getElementById('psw_confirmation').value;
       const registerBtn = e.target.querySelector('button[type="submit"]');
 
-      // Password match validation
       if(password !== confirm){
         showToast('Passwords do not match', false);
         return false;
@@ -372,10 +379,7 @@
 
       registerBtn.disabled = true;
       registerBtn.textContent = 'Registering...';
-
       const formData = new FormData(e.target);
-
-      // Combine names
       const fullName = (formData.get('surname') + ' ' + formData.get('first_name') + ' ' + formData.get('other_name')).trim();
       formData.set('name', fullName);
 
@@ -439,7 +443,6 @@
     document.getElementById('id_passport').addEventListener('input',function(){
       this.value = this.value.replace(/\D/g,'').slice(0,10);
     });
-
   </script>
 </body>
 </html>
