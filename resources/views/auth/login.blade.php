@@ -187,7 +187,7 @@
   <div class="header-strip"></div>
 
   <div class="container">
-    <img src="/assets/img/orpp-logo.png" alt="ORPP Logo" class="logo" />
+    <img src="/assets/img/images.png" alt="ORPP Logo" class="logo" />
     <h2>E-RECRUITMENT PORTAL</h2>
     <p class="subtitle">Office of the Registrar of Political Parties</p>
 
@@ -216,9 +216,10 @@
       <button type="submit" id="btnSubmit">Log In</button>
     </form>
 
-    <button class="ecitizen-btn" type="button" onclick="window.location.href='{{ url('/auth/ecitizen-login') }}'">
+    <!--<button class="ecitizen-btn" type="button" onclick="window.location.href='{{ url('/auth/ecitizen-login') }}'">
       <i class="fas fa-id-card"></i> Sign In with E-Citizen
     </button>
+-->
 
     <div class="footer-links">
       <p><a href="{{ route('password.request') }}">Forgot Password?</a></p>
