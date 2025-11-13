@@ -293,10 +293,15 @@
           </button>
         </div>
 
-        <div style="margin-top:15px; text-align:left; font-size:13px;">
-          <input type="checkbox" id="terms" name="terms" required />
-          <label for="terms">I accept the <a href="javascript:void(0);" onclick="document.getElementById('termsModal').style.display='flex'">Terms & Privacy</a></label>
-        </div>
+        <div style="margin-top:15px; font-size:13px; display: flex; align-items: center; gap: 5px;">
+    <input type="checkbox" id="terms" name="terms" required />
+    <label for="terms" style="margin: 0;">
+        I accept the 
+        <a href="javascript:void(0);" onclick="document.getElementById('termsModal').style.display='flex'">
+            Terms & Privacy
+        </a>
+    </label>
+</div>
 
         <button type="submit">Register</button>
       </form>
