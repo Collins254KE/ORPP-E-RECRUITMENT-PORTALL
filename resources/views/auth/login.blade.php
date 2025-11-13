@@ -1,48 +1,71 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Recruitment Portal Login</title>
+  <title>ORPP E-Recruitment Login</title>
+
+  <!-- Fonts & Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" />
+
   <style>
     body {
-      font-family: Arial, sans-serif;
-      background-color: #f4f4f4;
+      font-family: 'Open Sans', Arial, sans-serif;
+      background-color: #f7f9fb;
+      margin: 0;
+      padding: 0;
       display: flex;
       justify-content: center;
       align-items: center;
       height: 100vh;
-      margin: 0;
+      flex-direction: column;
+    }
+
+    .header-strip {
+      background-color: #002147;
+      height: 8px;
+      width: 100%;
+      position: fixed;
+      top: 0;
+      left: 0;
     }
 
     .container {
       background-color: #fff;
-      padding: 30px;
+      padding: 40px 30px;
       border-radius: 10px;
-      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
       width: 100%;
-      max-width: 360px;
+      max-width: 380px;
       text-align: center;
     }
 
     .logo {
-      width: 200px;
+      width: 220px;
       height: auto;
-      margin-bottom: 20px;
+      margin-bottom: 15px;
     }
 
     h2 {
+      color: #002147;
+      margin-bottom: 5px;
+      font-weight: 700;
+    }
+
+    p.subtitle {
+      color: #555;
       margin-bottom: 25px;
-      color: #333;
+      font-size: 14px;
     }
 
     label {
-      font-weight: bold;
+      font-weight: 600;
       display: block;
       text-align: left;
       margin-top: 15px;
+      color: #333;
+      font-size: 14px;
     }
 
     input[type="text"],
@@ -53,6 +76,7 @@
       border: 1px solid #ccc;
       border-radius: 6px;
       box-sizing: border-box;
+      font-size: 14px;
     }
 
     .password-wrapper {
@@ -60,7 +84,7 @@
     }
 
     .password-wrapper input {
-      padding-right: 40px; /* space for icon */
+      padding-right: 40px;
     }
 
     .toggle-password {
@@ -71,14 +95,13 @@
       background: none;
       border: none;
       cursor: pointer;
-      color: #007bff;
+      color: #002147;
       font-size: 18px;
       padding: 0;
-      user-select: none;
     }
 
     button[type="submit"] {
-      background-color: #007bff;
+      background-color: #002147;
       color: white;
       padding: 12px;
       margin-top: 20px;
@@ -86,47 +109,53 @@
       border-radius: 6px;
       cursor: pointer;
       width: 100%;
-      font-weight: bold;
+      font-weight: 600;
+      font-size: 15px;
     }
 
     button[type="submit"]:hover {
-      background-color: #0056b3;
-    }
-
-    .footer {
-      margin-top: 20px;
-      font-size: 14px;
-    }
-
-    .footer-links {
-      display: flex;
-      justify-content: space-between;
-      margin-top: 10px;
-    }
-
-    .footer a {
-      color: #007bff;
-      text-decoration: none;
-    }
-
-    .footer a:hover {
-      text-decoration: underline;
+      background-color: #004080;
     }
 
     .ecitizen-btn {
-      margin-top: 20px;
+      margin-top: 15px;
       width: 100%;
-      background-color: #e8e8e8;
-      color: #007bff;
+      background-color: #f9a825;
+      color: #002147;
       padding: 12px;
-      border: 1px solid #ccc;
+      border: none;
       border-radius: 6px;
       cursor: pointer;
-      font-weight: bold;
+      font-weight: 600;
+      font-size: 15px;
     }
 
     .ecitizen-btn:hover {
-      background-color: #dcdcdc;
+      background-color: #f7b733;
+    }
+
+    .footer-links {
+      margin-top: 20px;
+      font-size: 13px;
+      color: #333;
+      text-align: center;
+    }
+
+    .footer-links a {
+      color: #002147;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .footer-links a:hover {
+      text-decoration: underline;
+    }
+
+    footer {
+      margin-top: 25px;
+      font-size: 13px;
+      color: #777;
+      text-align: center;
     }
 
     .toast {
@@ -140,34 +169,41 @@
       z-index: 1000;
       transition: opacity 0.5s;
       display: none;
+      font-size: 14px;
+    }
+
+    .alert-success {
+      background-color: #d4edda;
+      color: #155724;
+      padding: 10px;
+      border-radius: 6px;
+      font-size: 14px;
+      margin-bottom: 15px;
     }
   </style>
 </head>
 
 <body>
-<div class="container">
-  <img src="/assets/img/images.png" alt="ORPP Logo" class="logo" />
-  <h2>
-    <span style="color: #004085; font-weight: bold;">ORPP E-Recruitment Log In</span>
-  </h2>
+  <div class="header-strip"></div>
 
-  {{-- Success alert after email verification --}}
-  @if(session('verified'))
-    <div class="alert alert-success" style="background-color: #d4edda; color: #155724; padding: 12px; margin-bottom: 15px; border-radius: 6px;">
-      Email verified successfully. You may now log in.
-    </div>
-  @endif
+  <div class="container">
+    <img src="/assets/img/orpp-logo.png" alt="ORPP Logo" class="logo" />
+    <h2>E-RECRUITMENT PORTAL</h2>
+    <p class="subtitle">Office of the Registrar of Political Parties</p>
 
-  <div class="toast" id="toast"></div>
+    {{-- Success alert after email verification --}}
+    @if(session('verified'))
+      <div class="alert-success">
+        Email verified successfully. You may now log in.
+      </div>
+    @endif
 
- 
-
+    <div class="toast" id="toast"></div>
 
     <form id="loginForm" action="/auth/signin" method="POST" onsubmit="return handleLogin(event)">
-      <input type="hidden" name="_token" value="{{ csrf_token() }}" />
-
-      <label for="login">Email/ID</label>
-      <input type="text" id="login" name="login" placeholder="Enter Email/ID" required />
+      @csrf
+      <label for="login">Email / ID</label>
+      <input type="text" id="login" name="login" placeholder="Enter Email or ID" required />
 
       <label for="psw">Password</label>
       <div class="password-wrapper">
@@ -180,33 +216,30 @@
       <button type="submit" id="btnSubmit">Log In</button>
     </form>
 
-      <!-- <div class="footer-links">
-        <a href="{{ route('password.request') }}">Forgot Password?</a>
-        <a href="/auth/register">Register</a>
-      </div> -->
+    <button class="ecitizen-btn" type="button" onclick="window.location.href='{{ url('/auth/ecitizen-login') }}'">
+      <i class="fas fa-id-card"></i> Sign In with E-Citizen
+    </button>
 
-<div class="footer">
-  <div class="footer-links">
-    <a href="{{ route('password.request') }}">Forgot Password?</a>
-    <span>First time user? </span><a href="/auth/register">Create Account Here</a>
+    <div class="footer-links">
+      <p><a href="{{ route('password.request') }}">Forgot Password?</a></p>
+      <p>First time user? <a href="/auth/register">Create Account Here</a></p>
+    </div>
   </div>
-</div>
 
-     <!--  <a href="{{ url('/auth/ecitizen-login') }}">
-        <button class="ecitizen-btn" type="button">Sign In with E-citizen</button>
-      </a>
-    </div> -->
-  </div>
-@if(session('verified'))
-  <script>
-    document.addEventListener('DOMContentLoaded', () => {
-      showToast('Your email has been verified. Please log in.', true);
-    });
-  </script>
-@endif
+  <footer>
+    © {{ date('Y') }} Office of the Registrar of Political Parties (ORPP) — All Rights Reserved.
+  </footer>
 
+  @if(session('verified'))
+    <script>
+      document.addEventListener('DOMContentLoaded', () => {
+        showToast('Your email has been verified. Please log in.', true);
+      });
+    </script>
+  @endif
 
   <script>
+    // Toggle password visibility
     const togglePasswordBtn = document.querySelector('.toggle-password');
     const passwordInput = document.getElementById('psw');
     const eyeIcon = togglePasswordBtn.querySelector('i');
@@ -214,45 +247,42 @@
     togglePasswordBtn.addEventListener('click', () => {
       if (passwordInput.type === 'password') {
         passwordInput.type = 'text';
-        eyeIcon.classList.remove('fa-eye');
-        eyeIcon.classList.add('fa-eye-slash');
+        eyeIcon.classList.replace('fa-eye', 'fa-eye-slash');
         togglePasswordBtn.setAttribute('aria-label', 'Hide password');
       } else {
         passwordInput.type = 'password';
-        eyeIcon.classList.remove('fa-eye-slash');
-        eyeIcon.classList.add('fa-eye');
+        eyeIcon.classList.replace('fa-eye-slash', 'fa-eye');
         togglePasswordBtn.setAttribute('aria-label', 'Show password');
       }
     });
 
+    // Toast message
     function showToast(message, isSuccess) {
       const toast = document.getElementById('toast');
       toast.textContent = message;
       toast.style.backgroundColor = isSuccess ? '#28a745' : '#dc3545';
       toast.style.display = 'block';
-      setTimeout(() => {
-        toast.style.display = 'none';
-      }, 3000);
+      setTimeout(() => { toast.style.display = 'none'; }, 3000);
     }
 
+    // AJAX login handler
     function handleLogin(event) {
       event.preventDefault();
-
       const btnSubmit = document.getElementById('btnSubmit');
       btnSubmit.textContent = 'Logging in...';
       btnSubmit.disabled = true;
 
       const form = document.getElementById('loginForm');
       const formData = new FormData(form);
-fetch(form.action, {
-  method: 'POST',
-  body: formData,
-  headers: {
-    'X-Requested-With': 'XMLHttpRequest',
-    'X-CSRF-TOKEN': document.querySelector('input[name="_token"]').value
-  }
-})
 
+      fetch(form.action, {
+        method: 'POST',
+        body: formData,
+        headers: {
+          'X-Requested-With': 'XMLHttpRequest',
+          'X-CSRF-TOKEN': document.querySelector('input[name="_token"]').value
+        }
+      })
         .then(response => response.json())
         .then(data => {
           btnSubmit.textContent = 'Log In';
@@ -260,7 +290,7 @@ fetch(form.action, {
 
           if (data.status === 'success') {
             showToast('Login successful!', true);
-            window.location.href = '/dashboard';
+            setTimeout(() => window.location.href = '/dashboard', 800);
           } else if (data.errors) {
             let errorMessage = Object.values(data.errors).flat().join('\n');
             showToast(errorMessage, false);
@@ -278,7 +308,5 @@ fetch(form.action, {
       return false;
     }
   </script>
-
 </body>
-
 </html>
