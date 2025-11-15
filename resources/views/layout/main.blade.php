@@ -45,7 +45,7 @@
 
         .sidebar {
             width: 250px;
-            background-color: #ffff;
+            background-color: #F4F5F7;
             /* Silver background for sidebar */
             color: white;
             /* Change text color for better contrast */
@@ -67,27 +67,27 @@
         }
 
         .sidebar a:hover {
-            background-color: #007bff;
+            background-color: #002147;
             /* Darker shade on hover */
         }
 
         .nav-link {
-            color: #007bff;
+            color: #002147;
             /* Default link color */
             text-decoration: none;
             /* Remove underline */
         }
 
         .nav-link.active {
-            color: #fff;
-            background-color: #007bff;
+            color: #F4F5F7;
+            background-color: #002147;
             font-weight: bold;
             border-radius: 4px;
             padding: 8px 12px;
         }
 
         .topbar {
-            background-color: #007bff;
+            background-color: #002147;
             /* Silver background for topbar */
             color: black;
             /* Change text color for better contrast */
