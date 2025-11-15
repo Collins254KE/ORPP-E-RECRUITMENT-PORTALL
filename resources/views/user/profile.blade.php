@@ -3,15 +3,19 @@
 @section('styles')
 <style>
     .nav-tabs .nav-link.active {
-        background-color: #007bff;
-        color: white;
+        background-color: #002147; /* ORPP primary */
+        color: #fff;
         font-weight: 600;
         border-radius: 0.25rem 0.25rem 0 0;
     }
 
     .nav-tabs .nav-link {
-        color: #007bff;
+        color: #002147; /* ORPP primary */
         font-weight: 500;
+    }
+
+    .nav-tabs .nav-link:hover {
+        color: #00152f; /* darker navy on hover */
     }
 
     .card {
@@ -30,12 +34,12 @@
     }
 
     .btn-primary {
-        background-color: #007bff;
-        border-color: #007bff;
+        background-color: #002147; /* ORPP primary */
+        border-color: #002147;
     }
     .btn-primary:hover {
-        background-color: #0056b3;
-        border-color: #0056b3;
+        background-color: #00152f; /* ORPP darker hover */
+        border-color: #00152f;
     }
 </style>
 @endsection
@@ -107,7 +111,7 @@
     <div class="profile-navigation">
         {{-- No Previous here because this is the first step --}}
         <div></div>
-        <a href="{{ route('academic_records.index') }}" class="btn btn-primary">Next: Academic Records</a>
+        <a href="{{ route('academic_records.index') }}" class="btn btn-primary">Next</a>
     </div>
 </div>
 @endsection

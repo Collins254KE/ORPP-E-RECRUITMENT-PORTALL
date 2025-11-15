@@ -1,13 +1,113 @@
 @extends('layout.main')
 
+@section('styles')
+<style>
+    /* Nav tabs */
+    .nav-tabs .nav-link.active {
+        background-color: #002147; /* ORPP navy */
+        color: white;
+        font-weight: 600;
+        border-radius: 0.25rem 0.25rem 0 0;
+    }
+    .nav-tabs .nav-link {
+        color: #002147;
+        font-weight: 500;
+    }
+
+    /* Card */
+    .card {
+        border-radius: 0.5rem;
+        box-shadow: 0 0 15px rgba(0,0,0,0.05);
+    }
+
+    /* Buttons */
+    .btn-primary {
+        background-color: #002147;
+        border-color: #002147;
+    }
+    .btn-primary:hover {
+        background-color: #00152f;
+        border-color: #00152f;
+    }
+
+    .btn-secondary {
+        background-color: #6c757d;
+        border-color: #6c757d;
+        color: white;
+    }
+    .btn-secondary:hover {
+        background-color: #5a6268;
+        border-color: #545b62;
+    }
+
+    .btn-warning {
+        background-color: #ffc107;
+        border-color: #ffc107;
+        color: black;
+    }
+    .btn-warning:hover {
+        background-color: #e0a800;
+        border-color: #d39e00;
+    }
+
+    .btn-danger {
+        background-color: #dc3545;
+        border-color: #dc3545;
+        color: white;
+    }
+    .btn-danger:hover {
+        background-color: #c82333;
+        border-color: #bd2130;
+    }
+
+    .btn-info {
+        background-color: #17a2b8;
+        border-color: #17a2b8;
+        color: white;
+    }
+    .btn-info:hover {
+        background-color: #138496;
+        border-color: #117a8b;
+    }
+
+    .btn-success {
+        background-color: #28a745;
+        border-color: #28a745;
+        color: white;
+    }
+    .btn-success:hover {
+        background-color: #218838;
+        border-color: #1e7e34;
+    }
+
+    /* Table styling */
+    table {
+        border: 2px solid #002147;
+    }
+    table th, table td {
+        border-left: 1px solid #002147;
+        vertical-align: middle;
+    }
+    table thead tr:first-child {
+        background-color: #e6f0ff;
+        color: #002147;
+        font-size: 18px;
+    }
+    table tbody tr:hover {
+        background-color: #f0f4ff;
+    }
+</style>
+@endsection
+
 @section('content')
 <div class="container">
     <h1>User Profile</h1>
+
     @if(session('success'))
         <div class="alert alert-success">{{ session('success') }}</div>
     @endif
 
-    <ul class="nav nav-tabs" id="myTab" role="tablist">
+    <ul class="nav nav-tabs mb-3" id="myTab" role="tablist">
         <li class="nav-item" role="presentation">
             <a class="nav-link {{ request()->routeIs('profile') ? 'active' : '' }}" href="{{ route('profile') }}">Biodata</a>
         </li>
@@ -23,9 +123,9 @@
         <li class="nav-item" role="presentation">
             <a class="nav-link {{ request()->routeIs('employment_history.index') ? 'active' : '' }}" href="{{ route('employment_history.index') }}">Work Experience</a>
         </li>
-         <li class="nav-item" role="presentation">
-        <a class="nav-link {{ request()->routeIs('cover_letter.index') ? 'active' : '' }}" href="{{ route('cover_letter.index') }}">Cover Letter</a>
-    </li>
+        <li class="nav-item" role="presentation">
+            <a class="nav-link {{ request()->routeIs('cover_letter.index') ? 'active' : '' }}" href="{{ route('cover_letter.index') }}">Cover Letter</a>
+        </li>
         <li class="nav-item" role="presentation">
             <a class="nav-link {{ request()->routeIs('referees.index') ? 'active' : '' }}" href="{{ route('referees.index') }}">Referees</a>
         </li>
@@ -38,50 +138,49 @@
             @if($qualifications->isEmpty())
                 <p>No professional qualifications found.</p>
             @else
-                <table class="table" style="border: 2px solid #007bff; margin-bottom: 20px;">
+                <table class="table">
                     <thead>
-                        <tr style="background-color: #e6f0ff;">
-                            <th colspan="4" style="text-align: left; padding: 12px; border-bottom: 2px solid #007bff; color: #004085; font-size: 18px;">
-                                Professional Qualifications
-                            </th>
+                        <tr>
+                            <th colspan="4" class="p-3">Professional Qualifications</th>
                         </tr>
                         <tr>
-                            <th style="border-left: 1px solid #007bff;"><div>Level</div></th>
-                            <th style="border-left: 1px solid #007bff;"><div>Description</div></th>
-                            <th style="border-left: 1px solid #007bff;"><div>File</div></th>
-                            <th style="border-left: 1px solid #007bff;"><div>Actions</div></th>
+                            <th>Level</th>
+                            <th>Description</th>
+                            <th>File</th>
+                            <th>Actions</th>
                         </tr>
                     </thead>
                     <tbody>
                         @foreach($qualifications as $qualification)
-                        <tr>
-                            <td style="border-left: 1px solid #007bff;">{{ $qualification->levelDescription() }}</td>
-                            <td style="border-left: 1px solid #007bff;">{{ $qualification->description }}</td>
-                            <td style="border-left: 1px solid #007bff;">
-                                <a href="{{ route('files.professional_qualification.view', $qualification->id) }}" target="_blank" class="btn btn-info btn-sm">View</a>
-                                <a href="{{ route('files.professional_qualification.download', $qualification->id) }}" class="btn btn-success btn-sm">Download</a>
-                            </td>
-                            <td style="border-left: 1px solid #007bff;">
-                                <a href="{{ route('professional_qualifications.edit', $qualification->id) }}" class="btn btn-warning btn-sm">Edit</a>
-                                <form action="{{ route('professional_qualifications.destroy', $qualification->id) }}" method="POST" style="display:inline;">
-                                    @csrf
-                                    @method('DELETE')
-                                    <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('Are you sure you want to delete this qualification?')">Delete</button>
-                                </form>
-                            </td>
-                        </tr>
+                            <tr>
+                                <td>{{ $qualification->levelDescription() }}</td>
+                                <td>{{ $qualification->description }}</td>
+                                <td>
+                                    <a href="{{ route('files.professional_qualification.view', $qualification->id) }}" target="_blank" class="btn btn-info btn-sm">View</a>
+                                    <a href="{{ route('files.professional_qualification.download', $qualification->id) }}" class="btn btn-success btn-sm">Download</a>
+                                </td>
+                                <td>
+                                    <div class="d-flex gap-2">
+                                        <a href="{{ route('professional_qualifications.edit', $qualification->id) }}" class="btn btn-warning btn-sm">Edit</a>
+                                        <form action="{{ route('professional_qualifications.destroy', $qualification->id) }}" method="POST" style="display:inline;">
+                                            @csrf
+                                            @method('DELETE')
+                                            <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('Are you sure you want to delete this qualification?')">Delete</button>
+                                        </form>
+                                    </div>
+                                </td>
+                            </tr>
                         @endforeach
                     </tbody>
                 </table>
             @endif
-    </div>
-</div>
-        {{-- Previous & Next Buttons --}}
-            <div class="d-flex justify-content-between mt-3">
-                <a href="{{ route('academic_records.index') }}" class="btn btn-secondary"> Previous</a>
-                <a href="{{ route('professional_memberships.index') }}" class="btn btn-primary">Next</a>
-            </div>
         </div>
+    </div>
+
+    {{-- Previous & Next Buttons --}}
+    <div class="d-flex justify-content-between mt-3">
+        <a href="{{ route('academic_records.index') }}" class="btn btn-secondary">Previous</a>
+        <a href="{{ route('professional_memberships.index') }}" class="btn btn-primary">Next</a>
     </div>
 </div>
 @endsection

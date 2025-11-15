@@ -4,10 +4,10 @@
   <title>Reset Password</title>
   <meta name="csrf-token" content="{{ csrf_token() }}">
 
-  <style>
+<style>
     body {
       font-family: Arial, sans-serif;
-      background-color: #f4f4f4;
+      background-color: #F4F5F7; /* ORPP light gray */
       display: flex;
       justify-content: center;
       align-items: center;
@@ -25,6 +25,7 @@
 
     h2 {
       text-align: center;
+      color: #002147; /* ORPP primary blue */
     }
 
     input[type=email] {
@@ -36,7 +37,7 @@
     }
 
     button {
-      background-color: #007bff;
+      background-color: #002147; /* ORPP primary blue */
       color: white;
       padding: 12px;
       border: none;
@@ -45,18 +46,23 @@
       cursor: pointer;
     }
 
+    button:hover {
+      background-color: #00152f; /* darker ORPP hover */
+    }
+
     .toast {
       position: fixed;
       bottom: 20px;
       left: 50%;
       transform: translateX(-50%);
-      background-color: #333;
+      background-color: #002147; /* ORPP primary */
       color: white;
       padding: 12px;
       border-radius: 4px;
       display: none;
     }
-  </style>
+</style>
+
 </head>
 <body>
 

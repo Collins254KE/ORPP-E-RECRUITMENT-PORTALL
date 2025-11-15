@@ -1,5 +1,101 @@
 @extends('layout.main')
 
+@section('styles')
+<style>
+    /* Nav tabs */
+    .nav-tabs .nav-link.active {
+        background-color: #002147; /* ORPP navy */
+        color: white;
+        font-weight: 600;
+        border-radius: 0.25rem 0.25rem 0 0;
+    }
+    .nav-tabs .nav-link {
+        color: #002147;
+        font-weight: 500;
+    }
+
+    /* Card */
+    .card {
+        border-radius: 0.5rem;
+        box-shadow: 0 0 15px rgba(0,0,0,0.05);
+    }
+
+    /* Buttons */
+    .btn-primary {
+        background-color: #002147;
+        border-color: #002147;
+    }
+    .btn-primary:hover {
+        background-color: #00152f;
+        border-color: #00152f;
+    }
+
+    .btn-secondary {
+        background-color: #6c757d;
+        border-color: #6c757d;
+        color: white;
+    }
+    .btn-secondary:hover {
+        background-color: #5a6268;
+        border-color: #545b62;
+    }
+
+    .btn-warning {
+        background-color: #ffc107;
+        border-color: #ffc107;
+        color: black;
+    }
+    .btn-warning:hover {
+        background-color: #e0a800;
+        border-color: #d39e00;
+    }
+
+    .btn-danger {
+        background-color: #dc3545;
+        border-color: #dc3545;
+        color: white;
+    }
+    .btn-danger:hover {
+        background-color: #c82333;
+        border-color: #bd2130;
+    }
+
+    .btn-success {
+        background-color: #28a745;
+        border-color: #28a745;
+        color: white;
+    }
+    .btn-success:hover {
+        background-color: #218838;
+        border-color: #1e7e34;
+    }
+
+    /* Table */
+    table {
+        border: 2px solid #002147;
+    }
+    table th, table td {
+        border-left: 1px solid #002147;
+        vertical-align: middle;
+    }
+    table thead tr:first-child {
+        background-color: #e6f0ff;
+        color: #002147;
+        font-size: 18px;
+    }
+    table tbody tr:hover {
+        background-color: #f0f4ff;
+    }
+
+    /* Alert warning */
+    .alert-warning {
+        background-color: #fff3cd;
+        color: #856404;
+        border-color: #ffeeba;
+    }
+</style>
+@endsection
+
 @section('content')
 <div class="container">
     <h1>User Profile</h1>
@@ -8,7 +104,7 @@
         <div class="alert alert-success">{{ session('success') }}</div>
     @endif
 
-    <ul class="nav nav-tabs" id="myTab" role="tablist">
+    <ul class="nav nav-tabs mb-3" id="myTab" role="tablist">
         <li class="nav-item">
             <a class="nav-link {{ request()->routeIs('profile') ? 'active' : '' }}" href="{{ route('profile') }}">Biodata</a>
         </li>
@@ -24,7 +120,7 @@
         <li class="nav-item">
             <a class="nav-link {{ request()->routeIs('employment_history.index') ? 'active' : '' }}" href="{{ route('employment_history.index') }}">Work Experience</a>
         </li>
-        <li class="nav-item" role="presentation">
+        <li class="nav-item">
             <a class="nav-link {{ request()->routeIs('cover_letter.index') ? 'active' : '' }}" href="{{ route('cover_letter.index') }}">Cover Letter</a>
         </li>
         <li class="nav-item">
@@ -36,7 +132,6 @@
         <div class="card-body">
             <a href="{{ route('referees.create') }}" class="btn btn-primary mb-3">Add New</a>
 
-            {{-- Check referee count --}}
             @if($referees->count() < 2)
                 <div class="alert alert-warning">
                     ⚠️ You currently have {{ $referees->count() }} referee(s). Please add at least <b>2 referees</b> to complete your profile.
@@ -46,38 +141,36 @@
             @if($referees->isEmpty())
                 <p>No referees found.</p>
             @else
-                <table class="table" style="border: 2px solid #007bff;">
+                <table class="table">
                     <thead>
-                        <tr style="background-color: #e6f0ff;">
-                            <th colspan="9" style="text-align: left; padding: 12px; border-bottom: 2px solid #007bff; color: #004085; font-size: 18px;">
-                                Referee Details
-                            </th>
+                        <tr>
+                            <th colspan="9" class="p-3">Referee Details</th>
                         </tr>
                         <tr>
-                            <th style="border-left: 1px solid #007bff;">First Name</th>
-                            <th style="border-left: 1px solid #007bff;">Middle Name</th>
-                            <th style="border-left: 1px solid #007bff;">Other Name</th>
-                            <th style="border-left: 1px solid #007bff;">Organization</th>
-                            <th style="border-left: 1px solid #007bff;">Designation</th>
-                            <th style="border-left: 1px solid #007bff;">Referee Type</th>
-                            <th style="border-left: 1px solid #007bff;">Email</th>
-                            <th style="border-left: 1px solid #007bff;">Mobile Phone</th>
-                            <th style="border-left: 1px solid #007bff;">Actions</th>
+                            <th>First Name</th>
+                            <th>Middle Name</th>
+                            <th>Other Name</th>
+                            <th>Organization</th>
+                            <th>Designation</th>
+                            <th>Referee Type</th>
+                            <th>Email</th>
+                            <th>Mobile Phone</th>
+                            <th>Actions</th>
                         </tr>
                     </thead>
                     <tbody>
                         @foreach($referees as $referee)
                             <tr>
-                                <td style="border-left: 1px solid #007bff;">{{ $referee->first_name }}</td>
-                                <td style="border-left: 1px solid #007bff;">{{ $referee->middle_name }}</td>
-                                <td style="border-left: 1px solid #007bff;">{{ $referee->other_name }}</td>
-                                <td style="border-left: 1px solid #007bff;">{{ $referee->organization }}</td>
-                                <td style="border-left: 1px solid #007bff;">{{ $referee->designation }}</td>
-                                <td style="border-left: 1px solid #007bff;">{{ ucfirst($referee->referee_type) }}</td>
-                                <td style="border-left: 1px solid #007bff;">{{ $referee->email }}</td>
-                                <td style="border-left: 1px solid #007bff;">{{ $referee->mobile_phone }}</td>
-                                <td class="py-2" style="border-left: 1px solid #007bff;">
-                                    <div class="d-flex align-items-center gap-2">
+                                <td>{{ $referee->first_name }}</td>
+                                <td>{{ $referee->middle_name }}</td>
+                                <td>{{ $referee->other_name }}</td>
+                                <td>{{ $referee->organization }}</td>
+                                <td>{{ $referee->designation }}</td>
+                                <td>{{ ucfirst($referee->referee_type) }}</td>
+                                <td>{{ $referee->email }}</td>
+                                <td>{{ $referee->mobile_phone }}</td>
+                                <td>
+                                    <div class="d-flex gap-2">
                                         <a href="{{ route('referees.edit', $referee->id) }}" class="btn btn-warning btn-sm">Edit</a>
                                         <form action="{{ route('referees.destroy', $referee->id) }}" method="POST" onsubmit="return confirm('Are you sure you want to delete this record?');">
                                             @csrf
@@ -93,22 +186,16 @@
             @endif
         </div>
     </div>
-</div>
 
-<!-- Navigation Buttons -->
-<div class="d-flex justify-content-between mt-4">
-    <a href="{{ route('cover_letter.index') }}" class="btn btn-secondary">
-         Previous
-    </a>
+    <!-- Navigation Buttons -->
+    <div class="d-flex justify-content-between mt-4">
+        <a href="{{ route('cover_letter.index') }}" class="btn btn-secondary">Previous</a>
 
-    @if($referees->count() >= 2)
-        <a href="{{ route('dashboard') }}" class="btn btn-success">
-            Finish & Go to Dashboard
-        </a>
-    @else
-        <button class="btn btn-success" disabled>
-            Finish & Go to Dashboard
-        </button>
-    @endif
+        @if($referees->count() >= 2)
+            <a href="{{ route('dashboard') }}" class="btn btn-success">Finish & Go to Dashboard</a>
+        @else
+            <button class="btn btn-success" disabled>Finish & Go to Dashboard</button>
+        @endif
+    </div>
 </div>
 @endsection

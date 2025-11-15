@@ -41,41 +41,42 @@
     }
     </script>
 
-    <style>
-        body {
-            font-family: 'Nunito', sans-serif;
-            background-color: #f7f9fb;
-            display: flex;
-            flex-direction: column;
-            min-height: 100vh;
-        }
+   <style>
+    body {
+        font-family: 'Nunito', sans-serif;
+        background-color: #F4F5F7; /* ORPP light gray */
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+    }
 
-        .header-logo {
-            display: block;
-            margin: 20px auto 10px auto;
-            height: 200px;
-        }
+    .header-logo {
+        display: block;
+        margin: 20px auto 10px auto;
+        height: 200px;
+    }
 
-        .header-title {
-            text-align: center;
-            font-size: 1.8rem;
-            font-weight: bold;
-            color: #002147;
-            margin-bottom: 10px;
-        }
+    .header-title {
+        text-align: center;
+        font-size: 1.8rem;
+        font-weight: bold;
+        color: #002147; /* ORPP primary blue */
+        margin-bottom: 10px;
+    }
 
-        main {
-            flex: 1;
-        }
+    main {
+        flex: 1;
+    }
 
-        footer {
-            text-align: center;
-            padding: 15px 0;
-            font-size: 14px;
-            color: #777;
-            background-color: #f7f9fb;
-        }
-    </style>
+    footer {
+        text-align: center;
+        padding: 15px 0;
+        font-size: 14px;
+        color: #555; /* Neutral dark gray for better ORPP consistency */
+        background-color: #F4F5F7; /* ORPP background gray */
+    }
+</style>
+
 
     @yield('styles')
 </head>
