@@ -34,135 +34,129 @@
     <link href="{{ asset('assets/css/style.css') }}" rel="stylesheet">
 
     <style>
-        /* Custom styles for the dashboard layout */
-        body {
-            display: flex;
-            flex-direction: column;
-            height: 100vh;
-            margin: 0;
-            font-family: 'Inter', sans-serif;
-        }
+    body {
+        display: flex;
+        flex-direction: column;
+        height: 100vh;
+        margin: 0;
+        font-family: 'Inter', sans-serif;
+    }
 
+    /* Sidebar */
+    .sidebar {
+        width: 250px;
+        background-color: #F4F5F7; /* ORPP Light Gray */
+        color: #002147; /* Primary Blue (text) */
+        position: fixed;
+        height: 100%;
+        padding-top: 20px;
+        transition: width 0.3s;
+    }
+
+    .sidebar a {
+        color: #002147; /* Text in ORPP blue */
+        padding: 10px 15px;
+        text-decoration: none;
+        display: block;
+        transition: background-color 0.3s;
+    }
+
+    .sidebar a:hover {
+        background-color: #004C97; /* Secondary ORPP blue */
+        color: #FFFFFF;
+    }
+
+    .nav-link {
+        color: #002147;
+        text-decoration: none;
+    }
+
+    .nav-link.active {
+        color: #FFFFFF;
+        background-color: #002147; /* Primary ORPP blue */
+        font-weight: bold;
+        border-radius: 4px;
+        padding: 8px 12px;
+    }
+
+    /* Topbar */
+    .topbar {
+        background-color: #002147; /* Primary ORPP Blue */
+        color: #FFFFFF;
+        padding: 10px 15px;
+        position: fixed;
+        width: calc(100% - 250px);
+        top: 0;
+        left: 250px;
+        z-index: 1000;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    /* Page Content */
+    .content {
+        margin-left: 250px;
+        padding-top: 60px;
+        margin-top: 40px;
+        flex: 1;
+        background-color: #FFFFFF;
+        padding: 20px;
+        transition: margin-left 0.3s;
+    }
+
+    /* Buttons — ORPP branding */
+    .btn-primary {
+        background-color: #004C97 !important;
+        border-color: #004C97 !important;
+    }
+
+    .btn-primary:hover {
+        background-color: #002147 !important;
+        border-color: #002147 !important;
+    }
+
+    .btn-secondary {
+        background-color: #F4F5F7 !important;
+        color: #002147 !important;
+        border-color: #cccccc !important;
+    }
+
+    /* Logout Modal Header */
+    .modal-header.bg-primary {
+        background-color: #002147 !important; /* Primary Blue */
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
         .sidebar {
-            width: 250px;
-            background-color: #F4F5F7;
-            /* Silver background for sidebar */
-            color: white;
-            /* Change text color for better contrast */
-            position: fixed;
-            height: 100%;
-            padding-top: 20px;
-            transition: width 0.3s;
-            /* Smooth transition for responsive design */
+            width: 200px;
         }
-
-        .sidebar a {
-            color: black;
-            /* Change link color for better contrast */
-            padding: 10px 15px;
-            text-decoration: none;
-            display: block;
-            transition: background-color 0.3s;
-            /* Smooth hover effect */
-        }
-
-        .sidebar a:hover {
-            background-color: #002147;
-            /* Darker shade on hover */
-        }
-
-        .nav-link {
-            color: #002147;
-            /* Default link color */
-            text-decoration: none;
-            /* Remove underline */
-        }
-
-        .nav-link.active {
-            color: #F4F5F7;
-            background-color: #002147;
-            font-weight: bold;
-            border-radius: 4px;
-            padding: 8px 12px;
-        }
-
         .topbar {
-            background-color: #002147;
-            /* Silver background for topbar */
-            color: black;
-            /* Change text color for better contrast */
-            padding: 10px 15px;
-            position: fixed;
-            width: calc(100% - 250px);
-            /* Adjust for sidebar width */
-            top: 0;
-            left: 250px;
-            /* Adjust for sidebar width */
-            z-index: 1000;
-            display: flex;
-            justify-content: space-between;
-            /* Space between toggle and profile */
-            align-items: center;
-            /* Center items vertically */
+            left: 200px;
+            width: calc(100% - 200px);
         }
-
         .content {
-            margin-left: 250px;
-            /* Adjust for sidebar width */
-            padding-top: 60px;
-            /* Adjust for topbar height */
+            margin-left: 200px;
+        }
+    }
+
+    @media (max-width: 576px) {
+        .sidebar {
+            width: 100%;
+            position: relative;
+        }
+        .topbar {
+            left: 0;
+            width: 100%;
+        }
+        .content {
+            margin-left: 0;
             margin-top: 40px;
-            /* Add margin top to content */
-            flex: 1;
-            background-color: white;
-            /* Light gray background for content */
-            padding: 20px;
-            transition: margin-left 0.3s;
-            /* Smooth transition for responsive design */
         }
+    }
+</style>
 
-        @media (max-width: 768px) {
-            .sidebar {
-                width: 200px;
-                /* Adjust sidebar width for smaller screens */
-            }
-
-            .topbar {
-                left: 200px;
-                /* Adjust for smaller sidebar */
-                width: calc(100% - 200px);
-                /* Adjust for smaller sidebar */
-            }
-
-            .content {
-                margin-left: 200px;
-                /* Adjust for smaller sidebar */
-            }
-        }
-
-        @media (max-width: 576px) {
-            .sidebar {
-                width: 100%;
-                /* Full width on small screens */
-                position: relative;
-                /* Change to relative for stacking */
-            }
-
-            .topbar {
-                left: 0;
-                /* Full width on small screens */
-                width: 100%;
-                /* Full width on small screens */
-            }
-
-            .content {
-                margin-left: 0;
-                /* No margin on small screens */
-                margin-top: 40px;
-                /* Maintain margin top on small screens */
-            }
-        }
-    </style>
        @yield('styles')
 </head>
 
