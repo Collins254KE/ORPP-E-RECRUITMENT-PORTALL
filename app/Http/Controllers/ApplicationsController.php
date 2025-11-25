@@ -180,7 +180,13 @@ public function apply($id)
         'user_id'        => $user->id,
         'status'         => 'Processing',
     ]);
+ // Auto-shortlist
+    app(\App\Services\AutoShortlistService::class)->evaluate($application);
 
+    Mail::to($user->email)->queue(new ApplicationSubmitted($user, $application));
+
+    return redirect()->route('user.applications')->with('success', 'Application submitted successfully.');
+}
     // Send confirmation email
     Mail::to($user->email)->queue(new ApplicationSubmitted($user, $application));
 
