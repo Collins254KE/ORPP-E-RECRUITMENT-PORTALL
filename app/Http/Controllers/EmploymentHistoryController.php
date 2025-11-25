@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\EmploymentHistory;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Storage;
 
 class EmploymentHistoryController extends Controller
 {
@@ -19,11 +20,10 @@ class EmploymentHistoryController extends Controller
             'employer_name' => 'required|string|max:255',
             'job_position' => 'required|string|max:255',
             'date_joined' => 'required|date',
-            'date_left' => 'nullable|date',
+            'date_left' => 'nullable|date|after_or_equal:date_joined',
             'roles_responsibilities' => 'required|string|max:250',
         ]);
 
-        // Create the employment history record
         EmploymentHistory::create([
             'employer_name' => $request->employer_name,
             'job_position' => $request->job_position,
@@ -52,7 +52,7 @@ class EmploymentHistoryController extends Controller
             'employer_name' => 'required|string|max:255',
             'job_position' => 'required|string|max:255',
             'date_joined' => 'required|date',
-            'date_left' => 'nullable|date',
+            'date_left' => 'nullable|date|after_or_equal:date_joined',
             'roles_responsibilities' => 'required|string|max:250',
         ]);
 
@@ -60,7 +60,9 @@ class EmploymentHistoryController extends Controller
             ->where('user_id', Auth::id())
             ->firstOrFail();
 
-        $employmentHistory->update($request->all());
+        $employmentHistory->update($request->only([
+            'employer_name', 'job_position', 'date_joined', 'date_left', 'roles_responsibilities'
+        ]));
 
         return redirect()->route('employment_history.index')
                          ->with('success', 'Work Experience updated successfully.');
@@ -68,9 +70,10 @@ class EmploymentHistoryController extends Controller
 
     public function index()
     {
-        // Sort: ongoing jobs first, then by date_left descending
+        // PostgreSQL-friendly sorting: ongoing jobs first (date_left IS NULL), then by date_left descending, then date_joined descending
         $employmentHistories = EmploymentHistory::where('user_id', Auth::id())
-            ->orderByRaw('ISNULL(date_left), date_left DESC')
+            ->orderByRaw('date_left IS NULL DESC')
+            ->orderByDesc('date_left')
             ->orderByDesc('date_joined')
             ->get();
 
