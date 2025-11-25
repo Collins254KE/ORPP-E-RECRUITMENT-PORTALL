@@ -127,10 +127,7 @@ $filtered = $applications->filter(function ($application) use (
         return view('user.applications', compact('jobListings', 'userApplications'));
     }
 
-    /**
-     * Apply for a job.
-     */
-public function apply($id)
+    public function apply($id)
 {
     $user = Auth::user();
     $user->load([
@@ -140,14 +137,12 @@ public function apply($id)
         'referees'
     ]);
 
-    // Fetch the job and check if expired
     $job = JobListing::findOrFail($id);
 
     if ($job->deadline->isPast()) {
         return redirect()->back()->with('error', 'This job posting has expired. You can no longer apply.');
     }
 
-    // Check biodata fields
     $requiredBiodataFields = ['name', 'dob', 'phone', 'email', 'county', 'sub_county'];
     foreach ($requiredBiodataFields as $field) {
         if (empty($user->$field)) {
@@ -155,7 +150,6 @@ public function apply($id)
         }
     }
 
-    // Check required profile sections (professional memberships are now optional)
     if (
         $user->academicRecords->isEmpty() ||
         $user->professionalQualifications->isEmpty() ||
@@ -169,7 +163,6 @@ public function apply($id)
         return redirect()->back()->with('error', 'Please complete your profile before applying.');
     }
 
-    // Prevent duplicate applications
     if (Application::where('user_id', $user->id)->where('job_listing_id', $id)->exists()) {
         return redirect()->back()->with('error', 'You have already applied for this job.');
     }
@@ -180,13 +173,10 @@ public function apply($id)
         'user_id'        => $user->id,
         'status'         => 'Processing',
     ]);
- // Auto-shortlist
+
+    // Auto-shortlist
     app(\App\Services\AutoShortlistService::class)->evaluate($application);
 
-    Mail::to($user->email)->queue(new ApplicationSubmitted($user, $application));
-
-    return redirect()->route('user.applications')->with('success', 'Application submitted successfully.');
-}
     // Send confirmation email
     Mail::to($user->email)->queue(new ApplicationSubmitted($user, $application));
 
