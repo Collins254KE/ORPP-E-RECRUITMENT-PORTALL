@@ -21,4 +21,8 @@
 
     <a href="{{ route('user.applications') }}" class="btn btn-secondary">Back to Applications</a>
 </div>
+{{-- Footer --}}
+<footer class="mt-5 text-center text-muted" style="font-size: 13px;">
+    © {{ date('Y') }} Office of the Registrar of Political Parties (ORPP) — All Rights Reserved.
+</footer>
 @endsection

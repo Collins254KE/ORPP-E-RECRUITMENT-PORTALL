@@ -36,4 +36,8 @@
         <p>No applications found.</p>
     @endif
 </div>
+{{-- Footer --}}
+<footer class="mt-5 text-center text-muted" style="font-size: 13px;">
+    © {{ date('Y') }} Office of the Registrar of Political Parties (ORPP) — All Rights Reserved.
+</footer>
 @endsection

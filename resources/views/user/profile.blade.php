@@ -114,4 +114,8 @@
         <a href="{{ route('academic_records.index') }}" class="btn btn-primary">Next</a>
     </div>
 </div>
+{{-- Footer --}}
+<footer class="mt-5 text-center text-muted" style="font-size: 13px;">
+    © {{ date('Y') }} Office of the Registrar of Political Parties (ORPP) — All Rights Reserved.
+</footer>
 @endsection
