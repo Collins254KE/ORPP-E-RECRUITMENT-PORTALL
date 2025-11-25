@@ -33,12 +33,16 @@ class EmploymentHistoryController extends Controller
             'user_id' => Auth::id(),
         ]);
 
-        return redirect()->route('employment_history.index')->with('success', 'Work Experience created successfully.');
+        return redirect()->route('employment_history.index')
+                         ->with('success', 'Work Experience created successfully.');
     }
 
     public function edit($id)
     {
-        $employmentHistory = EmploymentHistory::findOrFail($id); // Retrieve the employment history by ID
+        $employmentHistory = EmploymentHistory::where('id', $id)
+            ->where('user_id', Auth::id())
+            ->firstOrFail();
+
         return view('user.employment_history.edit', compact('employmentHistory'));
     }
 
@@ -52,22 +56,36 @@ class EmploymentHistoryController extends Controller
             'roles_responsibilities' => 'required|string|max:250',
         ]);
 
-        // Update the employment history record
-        $employmentHistory = EmploymentHistory::findOrFail($id);
+        $employmentHistory = EmploymentHistory::where('id', $id)
+            ->where('user_id', Auth::id())
+            ->firstOrFail();
+
         $employmentHistory->update($request->all());
 
-        return redirect()->route('employment_history.index')->with('success', 'Work Experience updated successfully.');
+        return redirect()->route('employment_history.index')
+                         ->with('success', 'Work Experience updated successfully.');
     }
+
     public function index()
     {
-        $employmentHistories = EmploymentHistory::where('user_id', Auth::id())->get();
+        // Sort: ongoing jobs first, then by date_left descending
+        $employmentHistories = EmploymentHistory::where('user_id', Auth::id())
+            ->orderByRaw('ISNULL(date_left), date_left DESC')
+            ->orderByDesc('date_joined')
+            ->get();
+
         return view('user.employment_history.index', compact('employmentHistories'));
     }
-    public function destroy($id)
-{
-    $employmentHistory = EmploymentHistory::findOrFail($id);
-    $employmentHistory->delete(); // Delete the record
 
-    return redirect()->route('employment_history.index')->with('success', 'Work Experience deleted successfully.');
-}
+    public function destroy($id)
+    {
+        $employmentHistory = EmploymentHistory::where('id', $id)
+            ->where('user_id', Auth::id())
+            ->firstOrFail();
+
+        $employmentHistory->delete();
+
+        return redirect()->route('employment_history.index')
+                         ->with('success', 'Work Experience deleted successfully.');
+    }
 }
