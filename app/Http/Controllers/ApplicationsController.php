@@ -127,7 +127,7 @@ $filtered = $applications->filter(function ($application) use (
         return view('user.applications', compact('jobListings', 'userApplications'));
     }
 
-    public function apply($id)
+public function apply($id)
 {
     $user = Auth::user();
     $user->load([
@@ -167,22 +167,18 @@ $filtered = $applications->filter(function ($application) use (
         return redirect()->back()->with('error', 'You have already applied for this job.');
     }
 
-    // Create application
+    // Create application without auto-shortlist fields
     $application = Application::create([
         'job_listing_id' => $id,
         'user_id'        => $user->id,
         'status'         => 'Processing',
     ]);
 
-    // Auto-shortlist
-    app(\App\Services\AutoShortlistService::class)->evaluate($application);
-
     // Send confirmation email
     Mail::to($user->email)->send(new ApplicationSubmitted($user, $application));
 
     return redirect()->route('user.applications')->with('success', 'Application submitted successfully.');
 }
-
 
     /**
      * Admin: View an application in detail.

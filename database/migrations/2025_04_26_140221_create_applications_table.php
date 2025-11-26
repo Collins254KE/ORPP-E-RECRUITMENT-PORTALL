@@ -17,13 +17,7 @@ return new class extends Migration {
                   ->default('Processing');
             $table->unsignedBigInteger('updated_by')->nullable();
 
-            // New Auto-Shortlisting fields
-            $table->float('experience_years')->nullable();      // computed from EmploymentHistory
-            $table->string('qualification_level')->nullable();  // computed from AcademicRecord
-            $table->boolean('auto_shortlisted')->default(false);
-            $table->integer('score')->default(0);               // future scoring
-
-            $table->timestamps();
+          
 
             // Foreign keys
             $table->foreign('job_listing_id')->references('id')->on('job_listings')->onDelete('cascade');
